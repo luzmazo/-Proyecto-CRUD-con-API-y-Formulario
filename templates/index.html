@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión de Negocio</title>
+    <style>
+        /* Estilos Base */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+        }
+
+        /* Contenedor Flexbox para las 3 columnas */
+        .contenedor-principal {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap; /* Permite que bajen si no caben */
+        }
+
+        /* Estilo de cada sección (Columna) */
+        .columna {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-width: 300px;
+            max-width: 380px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: #333;
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Estilos para los formularios */
+        .mini-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #fcfcfc;
+            border-radius: 8px;
+        }
+
+        .mini-form input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .mini-form input:focus {
+            border-color: #4a90e2;
+        }
+
+        .mini-form button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .mini-form button:hover {
+            background-color: #357abd;
+        }
+
+        /* Estilo de las listas */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            background-color: #f8f9fa;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 4px solid #4a90e2;
+            font-size: 0.9rem;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        li button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        li button:hover {
+            background-color: #cc0000;
+        }
+
+       
+       
+    </style>
+</head>
+<body>
+
+    <h1>Bienvenido al sistema de negocio</h1>
+
+    <div class="contenedor-principal">
+        
+        <section class="columna">
+            <h2>Lista de Celulares</h2>
+            <form id="form-celulares" class="mini-form">
+                <input type="text" id="cel-id" placeholder="ID (ej: 3)" required>
+                <input type="text" id="cel-nombre" placeholder="Nombre (ej: Xiaomi)" required>
+                <input type="text" id="cel-gama" placeholder="Gama (ej: Alta)" required>
+                <button type="submit">Agregar Celular</button>
+            </form>
+            <ul id="lista-celulares"></ul>
+        </section>
+
+        <section class="columna">
+            <h2>Lista de Clientes</h2>
+            <form id="form-clientes" class="mini-form">
+                <input type="text" id="cli-id" placeholder="ID" required>
+                <input type="text" id="cli-nombre" placeholder="Nombre" required>
+                <input type="text" id="cli-contacto" placeholder="Contacto / Tel" required>
+                <button type="submit">Registrar Cliente</button>
+            </form>
+            <ul id="lista-clientes"></ul>
+        </section>
+
+        <section class="columna">
+            <h2>Lista de Proveedores</h2>
+            <form id="form-proveedores" class="mini-form">
+                <input type="text" id="prov-id" placeholder="ID" required>
+                <input type="text" id="prov-nombre" placeholder="Nombre Empresa" required>
+                <input type="text" id="prov-ciudad" placeholder="Ciudad" required>
+                <button type="submit">Añadir Proveedor</button>
+            </form>
+            <ul id="lista-proveedores"></ul>
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script> 
+</body>
+</html>
